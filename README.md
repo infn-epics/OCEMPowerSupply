@@ -19,6 +19,14 @@ Each model has two layers:
 
 `OCEM4chanParent.db` gives a channel a `PARENT` PV that points to its crate.
 
+`CURRENT_SP` accepts `SP_MIN`..`SP_MAX` A (its `DRVL`/`DRVH`, also `LOPR`/`HOPR`),
+macros of `unimag-ocem*.db` that default to `-IMAX`..`+IMAX`; on the four channel
+crate each way can have its own `SP_MIN_A`..`SP_MAX_D`. `IMAX` stays the
+full-scale rating. Restrict the range for a unipolar supply, e.g.
+`SP_MIN=-IMAX,SP_MAX=0` for a negative one; out-of-range writes are clamped.
+Loaded without `IMAX` (as before) the range is 0..0 and `CURRENT_SP` is not
+clamped.
+
 ---
 
 ## Build

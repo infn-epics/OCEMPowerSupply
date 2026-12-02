@@ -9,9 +9,17 @@
 alias("$(P):$(R):Current","$(P):$(R):CURRENT_RB")
 alias("$(P):$(R):Voltage","$(P):$(R):VOLTAGE_RB")
 
+# Settable range (DRVL..DRVH, also LOPR..HOPR): SP_MIN..SP_MAX, default
+# -IMAX..+IMAX. Without IMAX (old st.cmd) both are 0 and the ao record does
+# not clamp, as before. IMAX stays the full-scale rating of OCEMPowerSupply.db;
+# e.g. a unipolar negative supply loads SP_MIN=-IMAX,SP_MAX=0.
 record(ao, "$(P):$(R):CURRENT_SP") {
     field(DESC, "User-facing current setpoint")
     field(VAL, "0")
+    field(DRVH, "$(SP_MAX=$(IMAX=0))")
+    field(DRVL, "$(SP_MIN=-$(IMAX=0))")
+    field(HOPR, "$(SP_MAX=$(IMAX=0))")
+    field(LOPR, "$(SP_MIN=-$(IMAX=0))")
     field(OUT, "$(P):$(R):start_current_sequence.PROC")
 }
 record(calcout, "$(P):$(R):start_current_sequence") {
