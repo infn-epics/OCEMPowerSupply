@@ -15,9 +15,16 @@ alias("$(P):$(R):WayC_Voltage","$(P):$(R):WAYC:VOLTAGE_RB")
 alias("$(P):$(R):WayD_Current","$(P):$(R):WAYD:CURRENT_RB")
 alias("$(P):$(R):WayD_Voltage","$(P):$(R):WAYD:VOLTAGE_RB")
 
+# Settable range per way (DRVL..DRVH, also LOPR..HOPR): SP_MIN_<w>..SP_MAX_<w>,
+# falling back to SP_MIN..SP_MAX, then to -IMAX..+IMAX (crate rating). Without
+# IMAX (old st.cmd) both are 0 and the ao record does not clamp, as before.
 record(ao, "$(P):$(R):WAYA:CURRENT_SP") {
     field(DESC, "User-facing current setpoint")
     field(VAL, "0")
+    field(DRVH, "$(SP_MAX_A=$(SP_MAX=$(IMAX=0)))")
+    field(DRVL, "$(SP_MIN_A=$(SP_MIN=-$(IMAX=0)))")
+    field(HOPR, "$(SP_MAX_A=$(SP_MAX=$(IMAX=0)))")
+    field(LOPR, "$(SP_MIN_A=$(SP_MIN=-$(IMAX=0)))")
     field(OUT, "$(P):$(R):WAYA:set_to_ON.PROC")
 }
 
@@ -104,6 +111,10 @@ record(calcout, "$(P):$(R):WayA_state_to_enable") {
 record(ao, "$(P):$(R):WAYB:CURRENT_SP") {
     field(DESC, "User-facing current setpoint")
     field(VAL, "0")
+    field(DRVH, "$(SP_MAX_B=$(SP_MAX=$(IMAX=0)))")
+    field(DRVL, "$(SP_MIN_B=$(SP_MIN=-$(IMAX=0)))")
+    field(HOPR, "$(SP_MAX_B=$(SP_MAX=$(IMAX=0)))")
+    field(LOPR, "$(SP_MIN_B=$(SP_MIN=-$(IMAX=0)))")
     field(OUT, "$(P):$(R):WAYB:set_to_ON.PROC")
 }
 
@@ -190,6 +201,10 @@ record(calcout, "$(P):$(R):WayB_state_to_enable") {
 record(ao, "$(P):$(R):WAYC:CURRENT_SP") {
     field(DESC, "User-facing current setpoint")
     field(VAL, "0")
+    field(DRVH, "$(SP_MAX_C=$(SP_MAX=$(IMAX=0)))")
+    field(DRVL, "$(SP_MIN_C=$(SP_MIN=-$(IMAX=0)))")
+    field(HOPR, "$(SP_MAX_C=$(SP_MAX=$(IMAX=0)))")
+    field(LOPR, "$(SP_MIN_C=$(SP_MIN=-$(IMAX=0)))")
     field(OUT, "$(P):$(R):WAYC:set_to_ON.PROC")
 }
 
@@ -275,6 +290,10 @@ record(calcout, "$(P):$(R):WayC_state_to_enable") {
 record(ao, "$(P):$(R):WAYD:CURRENT_SP") {
     field(DESC, "User-facing current setpoint")
     field(VAL, "0")
+    field(DRVH, "$(SP_MAX_D=$(SP_MAX=$(IMAX=0)))")
+    field(DRVL, "$(SP_MIN_D=$(SP_MIN=-$(IMAX=0)))")
+    field(HOPR, "$(SP_MAX_D=$(SP_MAX=$(IMAX=0)))")
+    field(LOPR, "$(SP_MIN_D=$(SP_MIN=-$(IMAX=0)))")
     field(OUT, "$(P):$(R):WAYD:set_to_ON.PROC")
 }
 
